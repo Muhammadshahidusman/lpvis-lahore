@@ -1,0 +1,19 @@
+Dataset,Source,Resolution,Period,Use in this study
+Satellite Embedding V1 (64 bands),"Google DeepMind, via Earth Engine","10 m, annual",2017-2024,Main model features
+Landsat 8/9 Collection 2 Level 2,"USGS, via Earth Engine",30 m,2017-2024,"NDVI, NDBI, MNDWI features; summer LST (overlay only)"
+VIIRS Day/Night Band composites,NOAA / EOG,~500 m,2017-2024,Night-time lights feature
+Open Buildings 2.5D Temporal,Google,"~4 m, annual",2017-2023,"Building presence, height and density"
+Open Buildings v3 footprints,Google,Polygons,~2022-23,Six footprint-shape features; inhabited mask
+ESA WorldCover v200,European Space Agency,10 m,2021,Cropland mask for summer LST
+WorldPop constrained population,University of Southampton,100 m,2020,Inhabited-cell mask
+MODIS Aqua LST (MYD11A2),NASA LP DAAC,1 km,2020-2024,Night-time heat sensitivity check
+Mouza boundaries (362),Board of Revenue Punjab,Vector,Current,Aggregation units
+Land use (20 classes),Project team,Vector,Current,"Urban, peri-urban and rural zones"
+OpenStreetMap,Geofabrik extract,Vector,2026,Roads and named places for cross-checks
+DHS 2017-18 household and GPS files,NIPS and ICF,Survey cluster,2017-18,Wealth labels for training
+PSLM 2019-20 microdata,Pakistan Bureau of Statistics,District,2019-20,Comparison model only
+SLUM-i informal-settlement polygons,Mukhtar et al.,266 polygons,Recent,Validation V2 (katchi abadis)
+Visual ratings of grid cells,Two raters (400 cells),500 m cell,2026,Validation V3
+Pakistan MPI 2019-20 district table,OPHI and Planning Commission,District,2019-20,Validation V4
+Relative Wealth Index,Meta Data for Good,~2.4 km tiles,Recent,Benchmark
+"FBR property valuation, S.R.O. 1722(I)/2024",Federal Board of Revenue,Locality,2024,Benchmark (official land value)

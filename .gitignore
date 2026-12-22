@@ -1,0 +1,51 @@
+# Data and results live outside this folder (../Dataset, ../Results) and are never committed.
+# DHS files must never be shared (DHS data agreement). DHS-derived results live in ../Results/private_DHS/
+# and ../Dataset/Exports; old copies in ../_archive/. None of these may be committed or shared.
+*.DTA
+*.dta
+*.sav
+
+# secrets
+.env
+*.json.key
+credentials*
+service-account*.json
+
+# generated web layers
+web/data/
+
+# python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.pytest_cache/
+.venv/
+.vscode/
+.idea/
+
+# generated map (built by step 15)
+web/lpvis_map.html
+
+# private or licensed data: never commit
+Dataset/
+Results/
+_archive/
+third_rater/
+Documentation/
+labelling/
+data/processed/*
+!data/processed/.gitkeep
+data/gee_exports/*
+!data/gee_exports/.gitkeep
+**/dhs_clusters*
+**/features_dhs*
+**/oof_predictions*
+**/labels_rater*
+**/rater_re*
+**/*key_PRIVATE*
+**/pslm_*.csv
+*.gpkg
+*.gdb/
+*.shp
+*.dbf
+*.zip

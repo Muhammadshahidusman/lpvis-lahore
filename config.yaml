@@ -1,0 +1,64 @@
+# LPVIS configuration. Every script reads paths and settings from here.
+# Paths are relative to the lahore-poverty folder unless absolute.
+
+project:
+  name: LPVIS
+  crs_analysis: "EPSG:32643"   # WGS 84 / UTM 43N, used for all area and distance work
+  crs_web: "EPSG:4326"
+
+paths:
+  # Code lives in lahore-poverty/. ALL data lives in ../Dataset, ALL results in ../Results.
+  raw: "../Dataset"                       # original source files (read-only)
+  processed: "../Dataset/Processed"       # everything the scripts derive (layers, grids, features, predictions)
+  external: "../Dataset/External"         # validation files you download (katchi abadis, MPI, ...)
+  gee_exports: "../Dataset/GEE_Exports"   # CSVs downloaded from Drive folder LPVIS_exports
+  outputs: "../Results"                   # models, tables, figures, maps, reports; sub-folders: src/lpvis/config.py
+
+inputs:
+  mouza: "Vector/District_Lahore_Mouza_Bounday.shp"
+  landuse: "Lahore_Landuse.geojson"
+  dhs_gps: "Vector/PKGE71FL/PKGE71FL.shp"
+  dhs_hr: "DHS/PKHR71FL.DTA"              # download PKHR71DT from dhsprogram.com and unzip here
+  pslm_dir: "stata_data_pslm_2019_20/stata data"
+
+grid:
+  cell_size_m: 500
+  # zone rule from built-up share of land use inside each cell
+  urban_core_min_built: 0.50
+  periurban_min_built: 0.10
+
+dhs:
+  keep_sources: ["GPS"]          # GAZ clusters only in the sensitivity run
+  buffer_urban_m: 2000
+  buffer_rural_m: 5000
+
+gee:
+  project_id: "ee-shahidusmaninfo"       # replace with your Earth Engine Cloud project ID
+  drive_folder: "LPVIS_exports"
+  grid_asset: "projects/ee-shahidusmaninfo/assets/lahore_grid_500m"
+  dhs_asset: "projects/ee-shahidusmaninfo/assets/dhs_buffers"
+  years: [2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024]
+  lst_years: [2020, 2021, 2022, 2023, 2024]
+  lst_months: [5, 6]
+
+model:
+  random_state: 42
+  cv_block_km: 25
+  feature_sets: ["classic", "embeddings", "both", "both_morph"]
+  # map model fixed by the planned Option B comparison (decision rule written 12 Oct 2026, step 18). No dated
+  # independent record shows the rule preceded the features, so report it as planned, not pre-registered.
+  # Delete the "final:" line to go back to "highest CV Spearman wins".
+  final: {experiment: A_pooled, feature_set: both_morph, model: ridge}
+  models: ["ridge", "rf", "xgb"]
+  interval_level: 0.80
+  pslm_district_weight: 5.0      # weight of each PSLM district row in the joint model
+
+targets:                          # success criteria; gate G3 = all four validation legs (V1, V2, V3, V4) pass
+  spearman_national: 0.50
+  embedding_gain: 0.05
+  auc_katchi_abadi: 0.75
+  kappa_raters: 0.60
+  spearman_expert: 0.50
+  rho_district_poverty: -0.50    # predicted wealth vs World Bank poverty rate: must be this negative or more
+  coverage_low: 0.75
+  coverage_high: 0.85

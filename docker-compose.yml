@@ -1,0 +1,24 @@
+# docker compose up -d          -> PostGIS on :5432, API + web map on http://localhost:8000
+# then load data once:  python api/load_postgis.py
+services:
+  db:
+    image: postgis/postgis:16-3.4
+    environment:
+      POSTGRES_USER: lpvis
+      POSTGRES_PASSWORD: lpvis          # local only; change before any public deployment
+      POSTGRES_DB: lpvis
+    ports: ["5432:5432"]
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U lpvis"]
+      interval: 5s
+      retries: 10
+  api:
+    build: { context: ., dockerfile: api/Dockerfile }
+    environment:
+      DATABASE_URL: postgresql://lpvis:lpvis@db:5432/lpvis
+    ports: ["8000:8000"]
+    depends_on:
+      db: { condition: service_healthy }
+volumes:
+  pgdata:

@@ -1,0 +1,34 @@
+# conda env create -f environment.yml
+# conda activate lpvis
+name: lpvis
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - geopandas>=1.0
+  - pyogrio
+  - shapely>=2.0
+  - pyproj
+  - rasterio
+  - pandas>=2.1
+  - numpy
+  - scipy
+  - scikit-learn>=1.4
+  - xgboost>=2.0
+  - pyreadstat
+  - openpyxl
+  - pyyaml
+  - matplotlib
+  - osmnx>=1.9
+  - earthengine-api
+  - geemap
+  - sqlalchemy
+  - psycopg2
+  - geoalchemy2
+  - fastapi
+  - uvicorn
+  - jupyterlab
+  - pytest
+  - pip
+  - pip:
+      - quantile-forest>=1.3
